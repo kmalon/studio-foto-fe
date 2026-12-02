@@ -2,7 +2,7 @@
 name: 1-tab-thumb T1: Logo as tab icon / site icons
 spec: 1-tab-thumb
 task: T1
-status: created        # created -> in-progress -> implemented
+status: in-progress        # created -> in-progress -> implemented
 branch: feature/spec-1-logo-tab-icon
 ---
 ## Approach
