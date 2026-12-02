@@ -2,7 +2,7 @@
 name: 1-tab-thumb T1: Logo as tab icon / site icons
 spec: 1-tab-thumb
 task: T1
-status: in-progress        # created -> in-progress -> implemented
+status: implemented        # created -> in-progress -> implemented
 branch: feature/spec-1-logo-tab-icon
 ---
 ## Approach
@@ -40,3 +40,13 @@ One-off check script in the scratchpad (node + sharp), not committed. Manual vis
 - (self) Rendering sharpness → solved by width/height=32 on the svg root instead of editing make-icons.mjs (it's out of scope).
 
 ## Outcome
+- Implemented as planned: favicon.svg = logo.svg path (byte-identical d), fill #f2f0ed, evenodd, bg rect #0d0d0d, viewBox `177.5 102 1300 1300`, width/height 32; make-icons.mjs rerun unchanged.
+- Deviations: none in code. AC2 16x16 ICO image is faint (max brightness 108/255, 46/256 px > 40) due to thin lines; accepted per D5 (user decision during implementation) -> 16px check uses "visible > bg" rule instead of "light > 128".
+- Verified:
+  - one-off scratchpad check script (node+sharp, not committed): AC1–AC6 ALL PASS (padding top/bottom 6.1–6.3%, L/R margins equal on 180/192/512; ICO 48/32/16; corners #0d0d0d).
+  - manual visual: icon-512 shows full logo incl. "Angelika Malon" text, light on dark, unclipped; 32/16 ICO upscaled = recognisable but faint.
+  - AC7: `npm run lint` exit 0; `npm run build` with default .env fails before our code (missing gitignored `src/assets_external`, env issue) -> rerun `ASSETS_SOURCE=internal npm run build` exit 0; dist favicon.svg/ico/apple-touch/icon-192/512 byte-identical to public/; dist/index.html icon links intact.
+  - fresh-context subagent review of diff vs ACs/plan: no findings.
+- Not verified: real browser tab rendering (AC1/AC5 checked via SVG structure + sharp render, not in a live browser); `git fetch origin` failed (no access) -> base = local origin/master ref.
+- Follow-ups: thicker/simplified small-size (16–32 px) icon variant; generate favicon.svg from logo.svg in make-icons.mjs; favicon cache may show old "A" after deploy.
+- PR: not created.

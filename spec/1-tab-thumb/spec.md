@@ -1,6 +1,6 @@
 ---
 spec-id: 1-tab-thumb
-status: created
+status: done
 branch: feature/spec-1-logo-tab-icon
 ---
 ## Context
