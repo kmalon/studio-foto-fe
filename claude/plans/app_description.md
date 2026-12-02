@@ -84,7 +84,7 @@ src/
     About.tsx/.css  Contact.tsx/.css
   assets/         (default assets dir) start/ (slides), portfolio/{full,thumbial}, about/, gallery/<folder>/{full,thumbial,overview.md}, altText.ts, slideFocus.ts
 scripts/prerender.mjs post-build static pages, 404, redirects, sitemap, robots (see Deploy)
-scripts/make-icons.mjs one-off: public/favicon.svg (gold Cormorant "A" path on #0d0d0d) -> favicon.ico (48/32/16), apple-touch-icon.png 180, icon-192/512.png; rerun + commit after svg edit
+scripts/make-icons.mjs one-off: public/favicon.svg (logo.svg path #f2f0ed on #0d0d0d, square viewBox cropped to drawing, width/height 32) -> favicon.ico (48/32/16), apple-touch-icon.png 180, icon-192/512.png; rerun + commit after svg edit
 public/CNAME      custom domain for GH Pages
 public/admin/     Sveltia CMS (index.html + config.yml)
 public/logo.svg   logo (stable URL, used in JSON-LD)
